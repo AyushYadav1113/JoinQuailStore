@@ -1,0 +1,11 @@
+packages:
+  "framer-motion": "For page transitions and micro-interactions"
+  "recharts": "For beautiful dashboard analytics"
+  "@hookform/resolvers": "For Zod form validation"
+  "date-fns": "For readable dates in tables"
+  "use-debounce": "For debouncing search inputs"
+
+notes:
+  - Assumes customFetch uses standard window.fetch which we intercept to inject the auth token.
+  - Using wouter for routing.
+  - Implemented a custom StarRating widget.

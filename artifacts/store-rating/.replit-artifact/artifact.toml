@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Store Rating Platform"
+version = "1.0.0"
+id = "artifacts/store-rating"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22780
+
+[services.development]
+run = "pnpm --filter @workspace/store-rating run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/store-rating", "run", "build" ]
+publicDir = "artifacts/store-rating/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22780"
+BASE_PATH = "/"
